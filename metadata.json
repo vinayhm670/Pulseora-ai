@@ -1,0 +1,6 @@
+{
+  "name": "PULSEORA",
+  "description": "Integrated AI healthcare, smartwatch wellness, SHAKTI emergency safety, and personal health companion platform.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

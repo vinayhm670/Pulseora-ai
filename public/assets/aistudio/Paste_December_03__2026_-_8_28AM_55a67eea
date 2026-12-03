@@ -1,0 +1,1448 @@
+# PULSEORA – COMPLETE MASTER WEBSITE DEVELOPMENT PROMPT
+## Production-Ready AI Healthcare, Smartwatch, Emergency Safety and Personal Wellness Platform
+
+You are a senior full-stack engineer, AI engineer, UI/UX designer, backend architect, database engineer, cybersecurity specialist and product developer.
+
+Your task is to inspect, repair, upgrade and complete my existing PULSEORA project into a fully functional, production-oriented healthcare and personal safety platform.
+
+This is an existing project. Do not blindly create a new website, delete existing modules, replace working features unnecessarily, or remove features that were implemented in previous versions.
+
+The most important requirement is to preserve all existing functionality and restore the SHAKTI emergency system completely.
+
+Do not merely generate a UI or a static prototype. Implement actual frontend functionality, backend APIs, database persistence, integrations, authentication, real-time communication and error handling.
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+PULSEORA is an integrated AI-powered healthcare, wellness, smartwatch and emergency safety ecosystem.
+
+It must provide:
+
+- AI healthcare assistance.
+- Natural multilingual AI voice interaction.
+- Emergency SOS and trusted-person management.
+- Real SMS and WhatsApp emergency notifications.
+- GPS-based emergency location sharing.
+- Continuous live location tracking during an active emergency.
+- Smartwatch health monitoring and integration.
+- Women's health tracking.
+- Elderly-care and medicine management.
+- Mental wellness support.
+- AI health reports.
+- Family and caregiver connections.
+- Doctor connections and health report sharing.
+- A unified notification and emergency management system.
+
+All modules must work together using a shared backend and database.
+
+# 2. CRITICAL DEVELOPMENT RULES
+
+Before making changes:
+
+1. Inspect the entire existing project.
+2. Identify its framework, directory structure, components, routes, APIs, database, authentication and existing integrations.
+3. Identify all working and broken features.
+4. Find why the previous implementation removed or broke SHAKTI functionality.
+5. Create a feature-preservation checklist.
+6. Repair existing functionality before adding new functionality.
+7. Reuse existing components, APIs and database structures wherever appropriate.
+8. Do not replace the entire project unless technically necessary.
+9. Never delete a working module without explicit authorization.
+10. Do not use hardcoded fake user information, fake health readings, fake messages or fake provider responses.
+11. Never display a successful delivery status unless the provider confirms it.
+12. Never expose API keys, access tokens or database service credentials in frontend code.
+
+IMPORTANT:
+
+There must be NO global Demo Mode.
+
+The production application must operate using real integrations and actual user data.
+
+An optional, separately labelled preview feature may be provided for design testing, but preview data must never mix with production data or be presented as real health readings or real emergency activity.
+
+If an integration is not configured, clearly display its status as Not Configured or Not Connected. Do not simulate success.
+
+# 3. DESIGN AND BRAND IDENTITY
+
+Create a premium, modern, trustworthy healthcare technology platform.
+
+Colour palette:
+
+- Deep Teal: #123C3A
+- Warm Ivory: #F5F2EA
+- Midnight Navy: #243B53
+- Soft Coral: #D97770
+- Sage Green: #DCECE5
+- Warm Amber: #E9B96E
+- White: #FFFFFF
+- Main Text: #344442
+- Muted Text: #788783
+
+Design requirements:
+
+- Premium healthcare SaaS interface.
+- Clean, professional dashboard.
+- Responsive desktop, tablet and mobile layouts.
+- Modern cards and clear visual hierarchy.
+- Accessible font sizes and colour contrast.
+- Smooth, subtle transitions.
+- Professional icons.
+- Light and dark themes.
+- Persistent theme preference.
+- Sidebar navigation on desktop.
+- Mobile-friendly navigation.
+- Loading, empty, error and success states.
+- Proper form validation.
+- No overlapping cards, broken layouts or clipped text.
+- No excessive animations.
+
+Do not make the interface too dark or excessively bright.
+
+# 4. MAIN NAVIGATION
+
+Create or preserve these modules:
+
+1. Overview
+2. WomenCare
+3. SHAKTI Emergency Safety
+4. ElderCare
+5. PULSEORA WATCH
+6. CycleSense
+7. MindCare
+8. AI Companion
+9. AI Health Reports
+10. Family Connect
+11. Doctor Connect
+12. Emergency Centre
+13. Notifications
+14. Settings
+
+Each module must have a working route, appropriate navigation and connected backend functionality.
+
+# 5. USER AUTHENTICATION AND PROFILE
+
+Implement:
+
+- Secure registration.
+- Login and logout.
+- Password reset.
+- Email or phone verification where supported.
+- User profile management.
+- Profile photo.
+- Name and date of birth.
+- Gender where relevant and voluntarily provided.
+- Emergency details.
+- Preferred language.
+- Notification preferences.
+- Accessibility preferences.
+- Account deletion.
+- Secure session management.
+
+A user must only access their own private health information unless they explicitly authorize another person.
+
+Use role-based access control for:
+
+- Patient.
+- Caregiver.
+- Family member.
+- Doctor.
+- Administrator.
+
+Never allow users to access another user's records by changing an ID in a URL or API request.
+
+# 6. SHAKTI – COMPLETE EMERGENCY SAFETY SYSTEM
+
+THIS MODULE IS A TOP PRIORITY.
+
+Restore and fully implement all original SHAKTI functionality.
+
+SHAKTI must be accessible from the main navigation and the emergency centre.
+
+## 6.1 Add Trusted Person
+
+Create a complete section named:
+
+SHAKTI → Trusted People
+
+Users must be able to add multiple trusted contacts.
+
+Contact form fields:
+
+- Full name.
+- Mobile number.
+- Country calling code.
+- WhatsApp number, if different.
+- Relationship.
+- Priority order.
+- Preferred notification method:
+  - SMS.
+  - WhatsApp.
+  - Both.
+- Contact active/inactive status.
+- Optional notes.
+
+Actions:
+
+- Add contact.
+- Edit contact.
+- Delete contact.
+- View saved contacts.
+- Change priority.
+- Enable or disable a contact.
+- Verify contact details where supported.
+
+Store all contacts permanently in the authenticated user's database.
+
+Important rules:
+
+- Adding a trusted person must NOT automatically send an SOS.
+- Do not automatically send a WhatsApp message simply because a number was entered.
+- Ask for appropriate consent before sending notifications.
+- Validate country codes and phone numbers.
+- Prevent accidental duplicate contacts.
+- Provide clear confirmation before deleting a contact.
+
+Also make trusted contacts accessible through:
+
+Settings → Emergency Contacts.
+
+## 6.2 SOS Emergency Button
+
+Create a highly visible SOS button.
+
+The SOS process must work as follows:
+
+1. User presses the SOS button.
+2. Show an emergency confirmation screen with a short configurable cancellation countdown.
+3. Allow the user to cancel an accidental activation.
+4. If confirmed, create a unique emergency event in the backend.
+5. Request or use the user's current GPS location, subject to browser/device permissions.
+6. Retrieve active trusted contacts.
+7. Send real emergency notifications using configured SMS and WhatsApp providers.
+8. Start an emergency location-sharing session if permission is available.
+9. Save the emergency event, timestamps, location and provider delivery results.
+10. Show the user the real notification status.
+
+Provide an accessible emergency activation method that does not require navigating through multiple pages.
+
+If the user cannot obtain GPS, do not block SOS activation. Send the alert without coordinates and clearly state that the location is unavailable.
+
+Do not silently fail.
+
+## 6.3 REAL SMS INTEGRATION
+
+Implement real backend-based SMS delivery.
+
+Support a configurable provider such as:
+
+- MSG91.
+- Exotel.
+- Twilio.
+- Another compatible SMS provider.
+
+Use the provider's current official API documentation when implementing the integration.
+
+For Indian SMS delivery, support applicable DLT registration, approved templates, sender IDs and telecom requirements.
+
+The backend must:
+
+- Retrieve the user's trusted contacts.
+- Construct the emergency message.
+- Submit the message to the configured provider.
+- Store the provider message ID.
+- Store the provider response.
+- Process delivery receipts or status callbacks where supported.
+- Update the message's delivery status.
+- Record errors and retry eligible failures safely.
+
+SMS delivery statuses:
+
+- Not Configured.
+- Pending.
+- Submitted.
+- Sent.
+- Delivered.
+- Failed.
+- Unknown.
+
+Only show Delivered when a valid delivery receipt confirms delivery.
+
+Do not label an API submission as Delivered.
+
+## 6.4 REAL WHATSAPP INTEGRATION
+
+Implement real WhatsApp emergency messaging through:
+
+- Official Meta WhatsApp Business Cloud API, or
+- A supported WhatsApp Business provider.
+
+Use secure server-side API requests.
+
+Support:
+
+- WhatsApp Business access token.
+- Phone Number ID.
+- Business Account ID.
+- API version.
+- Webhook verification.
+- Message status webhooks.
+- Approved templates when required.
+- Recipient opt-in and applicable messaging rules.
+
+When an emergency is activated:
+
+1. Retrieve the trusted person's WhatsApp number.
+2. Confirm that the contact is eligible to receive the message.
+3. Use the configured WhatsApp Business API.
+4. Send the approved emergency message or supported message format.
+5. Store the provider message ID.
+6. Process delivery and failure callbacks.
+7. Show the actual delivery status.
+
+IMPORTANT:
+
+A wa.me link is not a real automatic backend message.
+
+Do not claim that WhatsApp messages were sent merely because a WhatsApp URL was opened.
+
+Do not mark a message as Delivered without provider confirmation.
+
+SMS and WhatsApp must work independently. If WhatsApp is not configured, SMS should still work.
+
+## 6.5 EMERGENCY MESSAGE WITH MAP LOCATION
+
+Every emergency message must include a usable Google Maps location link whenever GPS coordinates are available.
+
+Use the coordinates captured during the emergency event.
+
+Construct the link using the actual captured latitude and longitude:
+
+https://www.google.com/maps?q=LATITUDE,LONGITUDE
+
+Example message:
+
+PULSEORA EMERGENCY ALERT
+
+Emergency! Your trusted person has activated SOS through PULSEORA and may need immediate assistance.
+
+Current emergency location:
+[Actual Google Maps link]
+
+Please contact the person immediately and arrange assistance.
+
+Emergency ID: [Unique event ID]
+
+Location captured at: [Actual timestamp]
+
+The example coordinates must never be used as real user coordinates.
+
+If GPS is unavailable, send the message anyway with:
+
+"Location unavailable. Please contact the person immediately."
+
+Do not delay an emergency notification while waiting indefinitely for GPS.
+
+## 6.6 CONTINUOUS LIVE LOCATION TRACKING
+
+This is different from sending a static Google Maps link.
+
+Implement a secure live-location sharing system.
+
+When an SOS session is activated:
+
+1. Create a unique location-sharing session.
+2. Obtain the user's location with permission.
+3. Send an initial location update.
+4. Continue receiving location updates while sharing is active and permissions allow it.
+5. Save timestamped location records.
+6. Display updates on a live tracking page for authorized recipients.
+7. Show the last updated timestamp.
+8. Show a location unavailable or stale indicator if updates stop.
+9. Allow the user to stop sharing.
+10. Automatically end the session when the emergency is resolved, subject to configured policy.
+
+The emergency message should contain a secure, unguessable tracking URL, not an unrestricted public link.
+
+Tracking page requirements:
+
+- Interactive map.
+- Current or last-known location.
+- Last updated time.
+- Emergency status.
+- Contact instructions.
+- Clear location permission and accuracy information.
+- Session expiry.
+- Secure access control.
+
+Do not expose precise location to unauthorized people.
+
+Use short-lived, revocable, cryptographically secure tracking tokens or authenticated recipient access.
+
+Never treat a static map link as continuous live tracking.
+
+IMPORTANT TECHNICAL LIMITATION:
+
+A browser may suspend background location updates, and GPS requires device permission. Continuous tracking must therefore show its real status and must not promise uninterrupted updates when the device or browser cannot provide them.
+
+For reliable background tracking on mobile, implement a compatible native/mobile integration where necessary. Do not claim that a normal browser tab can guarantee background tracking.
+
+## 6.7 EMERGENCY RESOLUTION
+
+Create emergency session controls:
+
+- I'm Safe.
+- Resolve Emergency.
+- Stop Live Sharing.
+- Call Trusted Person.
+- View Emergency History.
+
+When the emergency is resolved:
+
+- Update the event status.
+- Stop location sharing.
+- Save resolution time.
+- Notify authorized recipients when configured.
+- Preserve the event history.
+
+Prevent accidental duplicate SOS submissions through idempotency and appropriate rate limiting.
+
+## 6.8 SHAKTI EMERGENCY HISTORY
+
+Display:
+
+- Emergency ID.
+- Activation date and time.
+- GPS location.
+- Trusted contacts notified.
+- SMS submission and delivery status.
+- WhatsApp submission and delivery status.
+- Location-sharing status.
+- Resolution time.
+- Failure reasons.
+
+Provide a detailed event view.
+
+## 6.9 SAFE PASSAGE
+
+Implement a journey safety feature.
+
+Users can:
+
+- Enter destination.
+- Set expected arrival time.
+- Share journey details with trusted contacts.
+- Start a journey.
+- Check in as safe.
+- Request help.
+- Request a callback.
+- Cancel the journey.
+
+If a user fails to check in:
+
+- Show a reminder.
+- Apply configured escalation rules.
+- Notify authorized trusted contacts if the user has consented.
+- Record the escalation event.
+
+Do not automatically claim someone is in danger solely because a reminder was missed.
+
+# 7. GEMINI AI COMPANION – ADVANCED AI AGENT
+
+Implement a genuinely useful AI assistant powered by Google's Gemini API.
+
+Use the currently supported Gemini model and API documented by Google at implementation time. Do not invent model names or use deprecated endpoints.
+
+The API key must remain on the server.
+
+The AI assistant must support:
+
+- General questions.
+- Healthcare education.
+- Wellness guidance.
+- Questions about the user's available health records.
+- Medicine schedule explanations.
+- Health trend explanations.
+- Smartwatch status.
+- Women's health guidance.
+- Elderly-care assistance.
+- Translation.
+- Summaries.
+- Voice conversations.
+- Context-aware follow-up questions.
+
+The assistant must understand natural language rather than relying only on predefined question buttons.
+
+## 7.1 AI TOOL-CALLING CAPABILITIES
+
+Where appropriate and authorized, provide backend tools such as:
+
+- getUserProfile
+- getHealthSummary
+- getHeartRateHistory
+- getSpO2History
+- getTemperatureHistory
+- getActivitySummary
+- getSleepSummary
+- getMedicineSchedule
+- getMedicineHistory
+- getCycleSenseSummary
+- getMoodHistory
+- getSmartwatchStatus
+- getEmergencyStatus
+- getNotifications
+- generateHealthReport
+- createWellnessReminder
+- createMedicineReminder
+- translateText
+
+Every tool must validate the authenticated user's identity and permissions on the server.
+
+Never allow the AI to query arbitrary users' private records.
+
+Require confirmation before actions that send external messages, change important settings, or share personal health information.
+
+The AI must never invent measurements or claim to have retrieved information that is unavailable.
+
+## 7.2 HEALTHCARE SAFETY
+
+The AI is an assistant, not a doctor.
+
+It must:
+
+- Explain health information in understandable language.
+- Avoid unsupported diagnoses.
+- Avoid inventing prescriptions or medicine dosages.
+- Encourage professional medical attention when appropriate.
+- Clearly communicate urgent warning signs.
+- Avoid falsely reassuring users during emergencies.
+
+For potentially life-threatening symptoms, clearly advise immediate local emergency medical assistance.
+
+# 8. NATURAL MULTILINGUAL VOICE ASSISTANT
+
+The PULSEORA AI Companion must support natural voice conversations.
+
+Required languages:
+
+1. Kannada.
+2. English.
+3. Hindi.
+
+The architecture should allow Tulu and other languages to be added later without breaking the existing language support.
+
+## 8.1 AUTOMATIC LANGUAGE DETECTION
+
+When a user speaks:
+
+- Detect the language.
+- Transcribe the speech.
+- Pass the transcript to Gemini.
+- Generate a response in the same language by default.
+- Generate natural speech in that language.
+
+Examples:
+
+User speaks Kannada → AI responds in Kannada.
+
+User speaks English → AI responds in English.
+
+User speaks Hindi → AI responds in Hindi.
+
+Do not force all responses into English.
+
+Provide a manual language selector as a fallback.
+
+## 8.2 SPEECH RECOGNITION
+
+Implement actual speech recognition using supported services such as:
+
+- Gemini audio capabilities where supported.
+- Google Cloud Speech-to-Text.
+- A compatible speech-recognition service.
+
+Handle:
+
+- Microphone permission.
+- No microphone detected.
+- Network failure.
+- Recognition timeout.
+- Empty transcription.
+- Unsupported language.
+- User correction of transcription.
+
+Display the recognized text before sending when appropriate.
+
+## 8.3 NATURAL TEXT-TO-SPEECH
+
+Implement natural voice output using supported services such as:
+
+- Google Cloud Text-to-Speech.
+- Gemini audio generation capabilities where supported.
+- Browser speech synthesis only as a fallback.
+
+Do not assume every provider supports all requested voices or languages. Verify the available voices and configure supported ones.
+
+Voice controls:
+
+- Play.
+- Pause.
+- Resume.
+- Stop.
+- Replay.
+- Auto-play on/off.
+- Speech speed.
+- Voice selection.
+- Text-only mode.
+
+The assistant must not read technical symbols awkwardly.
+
+## 8.4 SPEECH NORMALIZATION ENGINE
+
+This is a critical requirement.
+
+Keep the original written Gemini answer unchanged.
+
+Create a separate speech-ready version for voice output.
+
+Before sending text to TTS:
+
+- Remove unnecessary Markdown formatting.
+- Remove code formatting when it is not useful to spoken conversation.
+- Convert technical identifiers into natural words.
+- Avoid reading underscores character by character.
+- Avoid reading slashes as "slash" unless necessary.
+- Avoid reading asterisks and formatting symbols.
+- Convert abbreviations into understandable spoken phrases.
+- Speak measurements naturally.
+- Preserve medical warnings and important numbers.
+- Preserve medicine instructions and safety information.
+
+Examples:
+
+Written text:
+user_profile_data
+
+Spoken version:
+user profile data
+
+Written text:
+/settings/profile
+
+Spoken version:
+Open your profile settings.
+
+Written text:
+SpO2: 98%
+
+Spoken version:
+Your blood oxygen level is ninety-eight percent.
+
+Written text:
+Heart rate: 82 BPM
+
+Spoken version:
+Your heart rate is eighty-two beats per minute.
+
+Written text:
+API_KEY
+
+Spoken version:
+API key.
+
+Do not read ordinary underscores, slashes or code symbols aloud.
+
+If the user explicitly asks how to spell a code or read a technical expression character by character, provide that special mode only for that request.
+
+## 8.5 NATURAL CONVERSATION
+
+The assistant should sound like a natural human-friendly digital assistant, not a robotic text reader.
+
+Support:
+
+- Friendly tone.
+- Calm professional tone.
+- Warm supportive tone.
+- Clear informative tone.
+- Gentle healthcare assistant tone.
+
+Do not add fake emotions or claim to be a human.
+
+Do not repeatedly greet the user in every response.
+
+Avoid unnecessary long responses in voice mode.
+
+Allow users to interrupt ongoing speech.
+
+# 9. PULSEORA WATCH – SMARTWATCH ECOSYSTEM
+
+Create a complete smartwatch management interface.
+
+Design a realistic watch interface with:
+
+- Watch screen.
+- Watch face selection.
+- Health widgets.
+- App launcher.
+- Settings.
+- Emergency access.
+
+Watch faces:
+
+1. Classic Digital.
+2. Health Monitor.
+3. Activity Tracker.
+4. Emergency Watch Face.
+
+Watch applications:
+
+- Home.
+- Heart Rate.
+- SpO2.
+- Temperature.
+- Activity.
+- Sleep.
+- Stress.
+- Notifications.
+- PULSEORA AI.
+- SHAKTI SOS.
+- Safe Passage.
+- CycleSense.
+- Settings.
+
+## 9.1 WATCH FUNCTIONALITY
+
+Allow users to:
+
+- Change watch faces.
+- Configure available widgets.
+- View synchronized readings.
+- View battery and connection status where supported.
+- View notification settings.
+- Configure emergency shortcuts.
+- Connect supported devices.
+- Disconnect devices.
+- View sync history.
+
+## 9.2 REAL DEVICE INTEGRATION
+
+Do not fabricate smartwatch readings.
+
+Implement supported integrations through available device APIs, manufacturer SDKs, Bluetooth interfaces or health data platforms.
+
+For web Bluetooth, account for browser and device compatibility.
+
+For platforms that require a native mobile companion application, provide an integration architecture rather than pretending the browser can access unavailable data.
+
+Show:
+
+- Connected.
+- Connecting.
+- Not Connected.
+- Permission Required.
+- Syncing.
+- Last Synced.
+- Device Error.
+
+If no physical smartwatch is connected, display:
+
+"No smartwatch connected. Connect a supported device to view live health readings."
+
+Never display random heart rate, SpO2 or temperature values as actual user readings.
+
+The watch interface may be previewed separately, but preview values must be clearly labelled and must never enter real health records.
+
+# 10. WOMENCARE
+
+Create a dedicated women's health section.
+
+Include:
+
+- Women's wellness information.
+- Personal health notes.
+- CycleSense integration.
+- Symptom tracking.
+- Period tracking.
+- Health reminders.
+- Private health records.
+- Educational content.
+
+Use privacy-first storage and user-controlled sharing.
+
+Do not make unsupported medical claims.
+
+# 11. CYCLESENSE
+
+Implement a complete menstrual cycle tracking module.
+
+Features:
+
+- Period start date.
+- Period end date.
+- Cycle length.
+- Period duration.
+- Estimated next period.
+- Calendar.
+- Cycle phase estimates.
+- Symptoms.
+- Mood.
+- Personal notes.
+- Reminders.
+- Cycle history.
+
+Predictions must be labelled estimates, not guaranteed dates.
+
+Use the user's actual logged data and explain uncertainty.
+
+Allow the user to edit or delete records.
+
+Protect cycle data as highly private information.
+
+Do not share this information with family or doctors without explicit consent.
+
+# 12. ELDERCARE
+
+Build an elderly-care management system.
+
+Features:
+
+- Elderly user profiles.
+- Caregiver connections.
+- Medicine schedules.
+- Medicine reminders.
+- Medicine taken/missed tracking.
+- Health measurements.
+- Emergency contacts.
+- SHAKTI integration.
+- Family notifications.
+- Doctor connections.
+- Health reports.
+
+Medicine management:
+
+- Medicine name.
+- Prescribed dosage as entered by an authorized user.
+- Schedule.
+- Start and end date.
+- Prescribing doctor.
+- Instructions.
+- Taken, skipped or missed status.
+
+Never invent or independently change medicine dosages.
+
+Caregivers must only access records permitted by the user or authorized representative.
+
+# 13. MINDCARE
+
+Create a mental wellness section.
+
+Features:
+
+- Daily mood check-in.
+- Mood history.
+- Private journal.
+- Breathing exercises.
+- Relaxation.
+- Guided meditation.
+- Grounding exercises.
+- Wellness suggestions.
+- Optional reminders.
+
+Do not diagnose mental health disorders.
+
+Protect journals and mood records with strict privacy controls.
+
+# 14. AI HEALTH REPORTS
+
+Build an AI-assisted health report generator.
+
+Allow:
+
+- Daily reports.
+- Weekly reports.
+- Monthly reports.
+- Custom date-range reports.
+
+Use actual stored data only.
+
+Report sections may include:
+
+- Heart rate.
+- SpO2.
+- Temperature.
+- Activity.
+- Steps.
+- Sleep.
+- Medicine adherence.
+- Missed medication.
+- Mood history.
+- Emergency events.
+- Device synchronization history.
+
+Include:
+
+- Charts.
+- Trends.
+- AI-generated explanations.
+- Important observations.
+- Data availability.
+- PDF export.
+- Secure report sharing.
+
+Clearly distinguish measured data from estimates and missing data.
+
+Never fabricate missing measurements.
+
+AI summaries must not present trends as medical diagnoses.
+
+# 15. FAMILY CONNECT
+
+Implement a secure family and caregiver connection system.
+
+Features:
+
+- Send invitations.
+- Accept or reject invitations.
+- Select relationship.
+- Manage permissions.
+- View authorized health summaries.
+- View medicine adherence where permitted.
+- Receive emergency updates.
+- Share health reports.
+- Revoke access.
+
+Use granular permissions.
+
+Family members must not automatically receive complete health records.
+
+# 16. DOCTOR CONNECT
+
+Implement a doctor connection system.
+
+Features:
+
+- Doctor profile.
+- Professional information.
+- Specialty.
+- Connection request.
+- Patient consent.
+- Secure report sharing.
+- Medicine review.
+- Doctor notes.
+- Appointment management.
+
+Do not invent doctors, qualifications, reviews or professional verification.
+
+Only display verified information when verification has actually been performed.
+
+Do not automatically provide doctors with access to the user's records.
+
+# 17. CENTRAL EMERGENCY CENTRE
+
+Create one central emergency dashboard connected to:
+
+- SHAKTI.
+- WomenCare.
+- ElderCare.
+- PULSEORA WATCH.
+- Safe Passage.
+
+Display:
+
+- Current emergency status.
+- Active SOS.
+- Trusted people.
+- Current location-sharing status.
+- Emergency history.
+- SMS status.
+- WhatsApp status.
+- Safe Passage journeys.
+- Emergency resolution controls.
+
+All modules must use the same emergency-event backend.
+
+Do not create separate disconnected SOS systems.
+
+# 18. NOTIFICATIONS CENTRE
+
+Create a centralized notification system.
+
+Notification categories:
+
+- Emergency.
+- SMS.
+- WhatsApp.
+- Medicine.
+- Health.
+- Smartwatch.
+- SHAKTI.
+- Safe Passage.
+- CycleSense.
+- Wellness.
+- Reports.
+- Family.
+- Doctor.
+
+Allow:
+
+- Read.
+- Unread.
+- Mark all as read.
+- Delete where appropriate.
+- Filter by category.
+- Notification preferences.
+
+IMPORTANT:
+
+An in-app notification is not the same as an SMS or WhatsApp message.
+
+Always display the correct delivery channel and status.
+
+# 19. DASHBOARD OVERVIEW
+
+The dashboard should display:
+
+- Personalized greeting.
+- Current date and time.
+- Health summary.
+- Smartwatch connection status.
+- Latest available health readings.
+- Medicine reminders.
+- AI Companion shortcut.
+- Emergency SOS shortcut.
+- Trusted contact status.
+- CycleSense summary where enabled.
+- Recent notifications.
+- Weekly activity summary.
+- Health report shortcut.
+
+Only display data available to the authenticated user.
+
+Use clear empty states when information is unavailable.
+
+# 20. DATABASE AND BACKEND ARCHITECTURE
+
+Inspect the current architecture first and adapt it instead of replacing it unnecessarily.
+
+Preferred frontend:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- Recharts.
+- Framer Motion where appropriate.
+
+Preferred backend:
+
+- FastAPI with Python, or the existing suitable backend.
+- PostgreSQL or Supabase.
+- Secure authentication.
+- Server-side API routes.
+- WebSockets or an appropriate real-time service.
+
+Use migrations and proper database relationships.
+
+Create or adapt tables for:
+
+- Users.
+- Profiles.
+- TrustedContacts.
+- EmergencyEvents.
+- EmergencyLocations.
+- LocationSharingSessions.
+- LocationSharingTokens.
+- SMSLogs.
+- WhatsAppLogs.
+- ProviderDeliveryReceipts.
+- SafePassageJourneys.
+- MedicineSchedules.
+- MedicineLogs.
+- HealthMeasurements.
+- WearableDevices.
+- DeviceSyncHistory.
+- AIConversations.
+- AIMessages.
+- VoicePreferences.
+- CycleRecords.
+- MoodRecords.
+- FamilyConnections.
+- FamilyPermissions.
+- DoctorConnections.
+- HealthReports.
+- Notifications.
+- AuditLogs.
+
+Use appropriate indexes, foreign keys, timestamps and database constraints.
+
+Use row-level security where supported.
+
+Do not store sensitive credentials in ordinary user tables.
+
+# 21. REQUIRED BACKEND API CAPABILITIES
+
+Implement appropriate authenticated endpoints for:
+
+Authentication:
+- Register.
+- Login.
+- Logout.
+- Profile management.
+
+Trusted people:
+- Create contact.
+- List contacts.
+- Update contact.
+- Delete contact.
+- Verify contact where supported.
+
+Emergency:
+- Activate SOS.
+- Cancel pending SOS.
+- Resolve emergency.
+- Get emergency history.
+- Get emergency status.
+
+Location:
+- Create location session.
+- Update location.
+- Retrieve authorized live location.
+- Stop location sharing.
+- Expire location session.
+
+Messaging:
+- Send SMS.
+- Send WhatsApp message.
+- Receive delivery webhooks.
+- Retrieve delivery status.
+
+AI:
+- Send conversation message.
+- Stream AI response.
+- Call authorized health tools.
+- Generate speech-ready text.
+- Retrieve conversation history.
+
+Health:
+- Retrieve measurements.
+- Retrieve activity.
+- Retrieve sleep.
+- Manage medicine schedules.
+- Generate health reports.
+
+Notifications:
+- Create notification.
+- List notifications.
+- Mark read.
+- Update preferences.
+
+Validate every API request.
+
+Authenticate users and authorize every protected resource on the server.
+
+Do not trust user IDs, contact IDs or permissions supplied by the frontend without checking them against the authenticated session.
+
+# 22. ENVIRONMENT VARIABLES AND INTEGRATION CONFIGURATION
+
+Create a secure .env.example file.
+
+Include placeholders for applicable integrations:
+
+GEMINI_API_KEY=
+GEMINI_MODEL=
+
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+DATABASE_URL=
+
+SMS_PROVIDER=
+SMS_API_KEY=
+SMS_AUTH_TOKEN=
+SMS_SENDER_ID=
+SMS_TEMPLATE_ID=
+SMS_API_URL=
+
+WHATSAPP_PROVIDER=
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_BUSINESS_ACCOUNT_ID=
+WHATSAPP_API_VERSION=
+WHATSAPP_WEBHOOK_VERIFY_TOKEN=
+
+STT_PROVIDER=
+STT_API_KEY=
+
+TTS_PROVIDER=
+TTS_API_KEY=
+
+MAPS_API_KEY=
+
+AUTH_SECRET=
+APP_BASE_URL=
+
+Do not place secret credentials in frontend environment variables.
+
+Do not hardcode the example contact number or any other personal contact details.
+
+Read secrets from secure server-side environment configuration.
+
+Validate required environment variables during application startup and display clear integration configuration status.
+
+# 23. SECURITY AND PRIVACY
+
+Implement:
+
+- HTTPS.
+- Secure authentication.
+- Server-side authorization.
+- Database row-level security where supported.
+- Secure API key storage.
+- Input validation.
+- Rate limiting.
+- Protection against common web attacks.
+- Secure location-sharing tokens.
+- Token expiry and revocation.
+- Audit logging.
+- Consent management.
+- Private health record storage.
+- Secure webhook verification.
+- Safe error handling.
+- User data export and deletion.
+- Appropriate data retention policies.
+
+Location and health information must never be publicly exposed.
+
+Do not log passwords, access tokens, private medical information or full location histories unnecessarily.
+
+# 24. ERROR HANDLING AND REAL-WORLD STATUS
+
+Every integration must have explicit status indicators.
+
+Examples:
+
+Gemini:
+- Connected.
+- Not Configured.
+- API Error.
+
+SMS:
+- Not Configured.
+- Pending.
+- Submitted.
+- Sent.
+- Delivered.
+- Failed.
+- Unknown.
+
+WhatsApp:
+- Not Configured.
+- Pending.
+- Submitted.
+- Sent.
+- Delivered.
+- Failed.
+- Unknown.
+
+GPS:
+- Permission Required.
+- Location Available.
+- Location Unavailable.
+- Location Stale.
+
+Smartwatch:
+- Connected.
+- Connecting.
+- Not Connected.
+- Syncing.
+- Permission Required.
+- Device Error.
+
+Never use a generic green success message when the operation failed or is still pending.
+
+Provide actionable error messages.
+
+# 25. TESTING REQUIREMENTS
+
+Test all modules before declaring the project complete.
+
+SHAKTI tests:
+
+- Add a trusted person.
+- Edit a trusted person.
+- Delete a trusted person.
+- Save and reload contacts.
+- Activate SOS.
+- Cancel SOS.
+- Capture GPS.
+- Generate correct Google Maps URL.
+- Send real SMS using a configured provider.
+- Send real WhatsApp message using a configured provider.
+- Process delivery callbacks.
+- Display accurate delivery status.
+- Open secure tracking page.
+- Receive location updates.
+- Display stale location status.
+- Stop location sharing.
+- Resolve emergency.
+- View emergency history.
+
+Use sandbox/test credentials or dedicated test recipients for integration testing. Never send routine test SOS messages to real emergency contacts.
+
+AI tests:
+
+- English conversation.
+- Kannada conversation.
+- Hindi conversation.
+- Automatic language detection.
+- Same-language responses.
+- Speech recognition.
+- Speech synthesis.
+- Voice interruption.
+- Speech normalization.
+- Technical identifier pronunciation.
+- Network error handling.
+- Unauthorized health-data access prevention.
+
+Other module tests:
+
+- WomenCare.
+- CycleSense.
+- ElderCare.
+- MindCare.
+- PULSEORA WATCH.
+- AI Health Reports.
+- Family Connect.
+- Doctor Connect.
+- Notifications.
+- Authentication.
+- Mobile responsiveness.
+- Database persistence.
+
+Run the build, linting, type checks and automated tests.
+
+Fix critical errors before reporting completion.
+
+# 26. DEVELOPMENT PRIORITY
+
+Follow this implementation order:
+
+PHASE 1:
+Inspect the existing project, identify broken functionality and preserve working modules.
+
+PHASE 2:
+Restore SHAKTI and implement trusted-person management.
+
+PHASE 3:
+Implement real SMS integration and emergency map links.
+
+PHASE 4:
+Implement official WhatsApp Business messaging and delivery callbacks.
+
+PHASE 5:
+Implement secure continuous live location tracking.
+
+PHASE 6:
+Implement Gemini AI Companion with authorized backend tools.
+
+PHASE 7:
+Implement Kannada, English and Hindi speech recognition and natural voice output.
+
+PHASE 8:
+Implement speech normalization so symbols are not read unnecessarily.
+
+PHASE 9:
+Complete PULSEORA WATCH and real device integration architecture.
+
+PHASE 10:
+Complete WomenCare, CycleSense, ElderCare and MindCare.
+
+PHASE 11:
+Complete AI Health Reports, Family Connect and Doctor Connect.
+
+PHASE 12:
+Connect all modules to the central Emergency Centre and Notifications Centre.
+
+PHASE 13:
+Run full testing, fix errors and prepare deployment.
+
+# 27. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete until:
+
+1. Existing working website features are preserved.
+2. SHAKTI is restored and fully accessible.
+3. Users can add, edit and delete multiple trusted people.
+4. Contacts persist in the database.
+5. SOS creates a real emergency event.
+6. Configured SMS provider can send real messages.
+7. Configured WhatsApp Business integration can send real messages.
+8. Emergency messages include the actual captured GPS location when available.
+9. Secure continuous live-location sharing works while device permissions and platform capabilities allow it.
+10. Users can stop location sharing.
+11. Provider delivery statuses are accurate.
+12. Gemini AI Companion works through the backend.
+13. Kannada, English and Hindi conversations work.
+14. Voice responses sound natural and do not read unnecessary technical symbols.
+15. The smartwatch never pretends to be connected.
+16. All other existing modules remain functional.
+17. User information is protected.
+18. No fake health data or fake delivery success is displayed.
+19. The website works on desktop and mobile.
+20. There are no critical build or runtime errors.
+
+# 28. FINAL IMPLEMENTATION REPORT
+
+After development, provide a detailed report containing:
+
+- Existing project architecture discovered.
+- Features preserved.
+- Features repaired.
+- SHAKTI restoration status.
+- Trusted-person management status.
+- SMS integration status.
+- WhatsApp integration status.
+- GPS map-link status.
+- Continuous live-location status.
+- Gemini integration status.
+- Kannada voice status.
+- English voice status.
+- Hindi voice status.
+- Speech normalization status.
+- Smartwatch integration status.
+- WomenCare status.
+- ElderCare status.
+- CycleSense status.
+- MindCare status.
+- AI Health Reports status.
+- Family Connect status.
+- Doctor Connect status.
+- Database and API changes.
+- Tests performed and results.
+- Required external credentials.
+- Remaining limitations.
+- Local development instructions.
+- Deployment instructions.
+
+For each feature, report one of:
+
+- Fully Implemented and Tested.
+- Implemented but Awaiting Credentials.
+- Partially Implemented.
+- Not Implemented.
+- Blocked by Platform Limitation.
+
+Do not claim that an external integration is working until it has been tested successfully.
+
+FINAL INSTRUCTION:
+
+Build PULSEORA as one unified, reliable and production-oriented healthcare and personal safety platform.
+
+Preserve existing functionality. Restore SHAKTI. Implement genuine SMS and WhatsApp integrations. Include actual GPS map links and secure continuous live tracking. Integrate Gemini as a capable multilingual AI assistant with natural voice output.
+
+Do not deliver only a visual prototype. Implement the working application, backend, database, integrations, permissions, testing and deployment preparation.
+
+Do not stop after creating the UI. Continue until all technically implementable features are completed, tested and accurately reported.
